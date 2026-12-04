@@ -1,35 +1,31 @@
 class Solution {
   public:
-    vector<int> dijkstra(int V, vector<vector<int>> &edges, int src) {
-        vector<pair<int,int>>adj[V];
-        for(auto it : edges){
-            int u = it[0];
-            int v = it[1];
-            int w = it[2];
-            adj[u].push_back({v,w});
-            adj[v].push_back({u,w});
-        }
-        vector<int>dist(V,1e9);
-         priority_queue<pair<int,int>, vector<pair<int,int>>, greater<pair<int,int>>> pq;
-        
-        dist[src] = 0;
+    vector<int> dijkstra(vector<vector<vector<int>>> &adj, int src) {
+        int n = adj.size();
+        vector<int>dist(n,INT_MAX);
+        priority_queue<
+            pair<int,int>,
+            vector<pair<int,int>>,
+            greater<pair<int,int>>
+        >pq;
         pq.push({0,src});
-        
+        dist[src] = 0;
         while(!pq.empty()){
-            int node = pq.top().second;
             int dis = pq.top().first;
+            int node = pq.top().second;
             pq.pop();
-            if(dis > dist[node]) continue;
-            for(auto it : adj[node]){
-                int adjnode = it.first;
-                int wt = it.second;
+            if (dis > dist[node]) continue;
+            for(auto it:adj[node]){
+                int u = it[0];
+                int wt = it[1];
                 
-                if(dist[node] + wt < dist[adjnode]){
-                    dist[adjnode] = dist[node]+wt;
-                    pq.push({dist[adjnode],adjnode});
+                if(wt+dis < dist[u]){
+                    dist[u] = wt+dis;
+                    pq.push({dist[u],u});
                 }
             }
         }
         return dist;
+        
     }
 };
