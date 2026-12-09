@@ -1,50 +1,34 @@
 class Solution {
-public:
-    int spanningTree(int V, vector<vector<int>>& edges) {
-
-        vector<vector<pair<int, int>>> adj(V);
-
-        for(auto it : edges) {
-
-            int u = it[0];
-            int v = it[1];
-            int wt = it[2];
-
-            adj[u].push_back({v, wt});
-            adj[v].push_back({u, wt});
-        }
-
+  public:
+    int primMST(vector<vector<vector<int>>> &adj) {
+        // code here
+        int n = adj.size();
+        vector<int>visit(n,0);
         priority_queue<
-            pair<int, int>,
-            vector<pair<int, int>>,
-            greater<pair<int, int>>
-        > pq;
-
-        vector<int> visit(V, 0);
-
-        pq.push({0, 0});
-
+            pair<int,int>,
+            vector<pair<int,int>>,
+            greater<pair<int,int>>
+        >pq;
+        
+        pq.push({0,0});
         int ans = 0;
-
-        while(!pq.empty()) {
-
-            auto [weight, node] = pq.top();
+        while(!pq.empty()){
+            auto [wt,node] = pq.top();
             pq.pop();
-
-            if(visit[node])
-                continue;
-
-            visit[node] = 1;
-            ans += weight;
-
-            for(auto it : adj[node]) {
-
-                if(!visit[it.first]) {
-                    pq.push({it.second, it.first});
+            if(visit[node]) continue;
+            visit[node]= 1;
+            ans+=wt;
+            
+            for(auto it : adj[node]){
+                int nei = it[0];
+                int adjw = it[1];
+                
+                if(!visit[nei]){
+                    pq.push({adjw,nei});
                 }
             }
+            
         }
-
         return ans;
     }
 };
